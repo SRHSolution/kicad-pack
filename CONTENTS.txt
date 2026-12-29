@@ -1,0 +1,165 @@
+KiCad 10.0.6의 명령줄 도구 (Windows x64)
+
+KiCad 개발팀이 만든 KiCad 10.0.6의 공식 설치본에서 kicad-cli가 쓰는 파일만 추린 것입니다. 파일은 고치지 않았습니다.
+SRHDiode와는 다른 프로그램이고, SRHDiode는 이것을 따로 실행해 회로도와 보드를 검사합니다. KiCad 프로젝트가 만들거나 보증한 묶음이 아닙니다.
+
+라이선스: GPL-3.0-or-later (GPL-3.0.txt). KiCad에 든 다른 코드의 라이선스는 COPYRIGHT.txt에 있습니다.
+누구나 이 묶음을 복사하고 고치고 다시 나눠 줄 수 있습니다. SRHDiode의 약관은 이 묶음에 적용되지 않습니다.
+
+소스:
+- KiCad: https://gitlab.com/kicad/code/kicad/-/archive/10.0.6/kicad-10.0.6.tar.gz
+- Windows에서 묶는 스크립트: https://gitlab.com/kicad/packaging/kicad-win-builder
+- 함께 든 라이브러리를 KiCad가 묶은 방법: KiCad 소스의 vcpkg.json과 vcpkg-configuration.json, https://gitlab.com/kicad/packaging/kicad-vcpkg-registry
+
+함께 든 라이브러리 (글은 licenses 폴더에 있습니다):
+- Open CASCADE Technology 7.9.2: LGPL-2.1-only WITH OCCT-exception-1.0, https://github.com/Open-Cascade-SAS/OCCT/tree/V7_9_2
+- wxWidgets 3.3.2 (4e4159836df1): LGPL-2.0-or-later WITH WxWindows-exception-3.1, https://github.com/wxWidgets/wxWidgets/tree/4e4159836df134eb87d84e800ca11f45ed8e7d5e
+- Scintilla (wxWidgets에 듦) 0b90f31ced23: HPND, https://github.com/wxWidgets/scintilla/tree/0b90f31ced23241054e8088abb50babe9a44ae67
+- Lexilla (wxWidgets에 듦) 0dbce0b418b8: HPND, https://github.com/wxWidgets/lexilla/tree/0dbce0b418b8b3d2ef30304d0bf53ff58c07ed84
+- NanoSVG (wxWidgets에 듦) 2023-12-29: Zlib, https://github.com/memononen/nanosvg
+- RapidJSON (Open CASCADE에 듦): MIT, https://github.com/Tencent/rapidjson
+- Python 3.11.5: PSF-2.0, https://github.com/python/cpython/tree/v3.11.5
+- Boost 1.90.0: BSL-1.0, https://github.com/boostorg/boost/tree/boost-1.90.0
+- GLM 0.9.9.8: MIT, https://github.com/g-truc/glm/tree/0.9.9.8
+- brotli 1.2.0: MIT, https://github.com/google/brotli/tree/v1.2.0
+- bzip2 1.0.8: bzip2-1.0.6, https://gitlab.com/bzip2/bzip2/-/tree/bzip2-1.0.8
+- cairo 1.18.4: LGPL-2.1-only OR MPL-1.1, https://gitlab.freedesktop.org/cairo/cairo/-/tree/1.18.4
+- fontconfig 2.17.1: HPND-sell-variant, https://gitlab.freedesktop.org/fontconfig/fontconfig/-/tree/2.17.1
+- FreeType 2.13.3: FTL OR GPL-2.0-or-later, https://gitlab.freedesktop.org/freetype/freetype/-/tree/VER-2-13-3
+- HarfBuzz 12.3.0: MIT-Modern-Variant, https://github.com/harfbuzz/harfbuzz/tree/12.3.0
+- pixman 0.44.2: MIT, https://gitlab.freedesktop.org/pixman/pixman/-/tree/pixman-0.44.2
+- libgit2 1.9.2: GPL-2.0-only WITH GCC-exception-2.0, https://github.com/libgit2/libgit2/tree/v1.9.2
+- libssh2 1.11.1: BSD-3-Clause, https://github.com/libssh2/libssh2/tree/libssh2-1.11.1
+- libjpeg-turbo 3.1.3: IJG AND BSD-3-Clause AND Zlib, https://github.com/libjpeg-turbo/libjpeg-turbo/tree/3.1.3
+- OpenSSL 3.6.0: Apache-2.0, https://github.com/openssl/openssl/tree/openssl-3.6.0
+- curl 8.18.0: curl, https://github.com/curl/curl/tree/curl-8_18_0
+- Expat 2.7.3: MIT, https://github.com/libexpat/libexpat/tree/R_2_7_3
+- XZ Utils (liblzma) 5.8.2: 0BSD, https://github.com/tukaani-project/xz/tree/v5.8.2
+- libpng 1.6.53: libpng-2.0, https://github.com/pnggroup/libpng/tree/v1.6.53
+- Protocol Buffers 3.21.12: BSD-3-Clause, https://github.com/protocolbuffers/protobuf/tree/v3.21.12
+- libwebp 1.6.0: BSD-3-Clause, https://chromium.googlesource.com/webm/libwebp/+/refs/tags/v1.6.0
+- NNG 1.11: MIT, https://github.com/nanomsg/nng/tree/v1.11
+- PCRE 8.45: BSD-3-Clause, https://github.com/PCRE2Project/pcre1
+- PCRE2 10.47: BSD-3-Clause WITH PCRE2-exception, https://github.com/PCRE2Project/pcre2/tree/pcre2-10.47
+- LibTIFF 4.7.1: libtiff, https://gitlab.com/libtiff/libtiff/-/tree/v4.7.1
+- zlib 1.3.1: Zlib, https://github.com/madler/zlib/tree/v1.3.1
+- Zstandard 1.5.7: BSD-3-Clause OR GPL-2.0-only, https://github.com/facebook/zstd/tree/v1.5.7
+- Microsoft Visual C++ 실행 환경 (msvcp140, vcruntime140): Microsoft가 나눠 주도록 허락한 파일입니다
+
+SRHDiode가 설치하면 share/kicad의 symbols, footprints, template이 더 생깁니다. 이 묶음에 든 것이 아니라 KiCad의 공식 저장소에서
+바로 받은 것이고, 라이선스(CC-BY-SA 4.0과 설계 예외)는 그 폴더의 LICENSE.md에 있습니다. symbols는 나뉘어 있던 파일을 라이브러리마다 하나로 모았습니다.
+
+지우려면 이 폴더를 통째로 지우면 됩니다.
+
+들어 있는 파일 111개:
+bin/TKBO.dll
+bin/TKBRep.dll
+bin/TKBool.dll
+bin/TKCAF.dll
+bin/TKCDF.dll
+bin/TKDE.dll
+bin/TKDEGLTF.dll
+bin/TKDEIGES.dll
+bin/TKDEPLY.dll
+bin/TKDESTEP.dll
+bin/TKDESTL.dll
+bin/TKDEVRML.dll
+bin/TKG2d.dll
+bin/TKG3d.dll
+bin/TKGeomAlgo.dll
+bin/TKGeomBase.dll
+bin/TKHLR.dll
+bin/TKLCAF.dll
+bin/TKMath.dll
+bin/TKMesh.dll
+bin/TKPrim.dll
+bin/TKRWMesh.dll
+bin/TKService.dll
+bin/TKShHealing.dll
+bin/TKTopAlgo.dll
+bin/TKV3d.dll
+bin/TKVCAF.dll
+bin/TKXCAF.dll
+bin/TKXSBase.dll
+bin/TKernel.dll
+bin/_cvpcb.dll
+bin/_eeschema.dll
+bin/_pcbnew.dll
+bin/brotlicommon.dll
+bin/brotlidec.dll
+bin/bz2.dll
+bin/cairo-2.dll
+bin/fontconfig-1.dll
+bin/freetype.dll
+bin/git2.dll
+bin/harfbuzz.dll
+bin/jpeg62.dll
+bin/kiapi.dll
+bin/kicad-cli.exe
+bin/kicad_3dsg.dll
+bin/kicommon.dll
+bin/kigal.dll
+bin/libcrypto-3-x64.dll
+bin/libcurl.dll
+bin/libexpat.dll
+bin/liblzma.dll
+bin/libpng16.dll
+bin/libprotobuf.dll
+bin/libsharpyuv.dll
+bin/libssh2.dll
+bin/libwebp.dll
+bin/libwebpdecoder.dll
+bin/libwebpdemux.dll
+bin/msvcp140.dll
+bin/msvcp140_atomic_wait.dll
+bin/nng.dll
+bin/pcre.dll
+bin/pcre2-16.dll
+bin/pixman-1-0.dll
+bin/python311.dll
+bin/tiff.dll
+bin/vcruntime140.dll
+bin/vcruntime140_1.dll
+bin/wxbase332u_net_vc_x64_custom.dll
+bin/wxbase332u_vc_x64_custom.dll
+bin/wxbase332u_xml_vc_x64_custom.dll
+bin/wxmsw332u_aui_vc_x64_custom.dll
+bin/wxmsw332u_core_vc_x64_custom.dll
+bin/wxmsw332u_gl_vc_x64_custom.dll
+bin/wxmsw332u_html_vc_x64_custom.dll
+bin/wxmsw332u_propgrid_vc_x64_custom.dll
+bin/wxmsw332u_stc_vc_x64_custom.dll
+bin/wxmsw332u_webview_vc_x64_custom.dll
+bin/zlib1.dll
+bin/zstd.dll
+etc/fonts/conf.d/10-hinting-slight.conf
+etc/fonts/conf.d/10-scale-bitmap-fonts.conf
+etc/fonts/conf.d/10-sub-pixel-none.conf
+etc/fonts/conf.d/10-yes-antialias.conf
+etc/fonts/conf.d/11-lcdfilter-default.conf
+etc/fonts/conf.d/20-unhint-small-vera.conf
+etc/fonts/conf.d/30-metric-aliases.conf
+etc/fonts/conf.d/40-nonlatin.conf
+etc/fonts/conf.d/45-generic.conf
+etc/fonts/conf.d/45-latin.conf
+etc/fonts/conf.d/48-spacing.conf
+etc/fonts/conf.d/49-sansserif.conf
+etc/fonts/conf.d/50-user.conf
+etc/fonts/conf.d/51-local.conf
+etc/fonts/conf.d/60-generic.conf
+etc/fonts/conf.d/60-latin.conf
+etc/fonts/conf.d/65-fonts-persian.conf
+etc/fonts/conf.d/65-nonlatin.conf
+etc/fonts/conf.d/69-unifont.conf
+etc/fonts/conf.d/70-no-bitmaps-except-emoji.conf
+etc/fonts/conf.d/80-delicious.conf
+etc/fonts/conf.d/90-synthetic.conf
+etc/fonts/conf.d/README
+etc/fonts/fonts.conf
+share/kicad/schemas/api.v1.schema.json
+share/kicad/schemas/kicad-remote-provider-metadata-v1.schema.json
+share/kicad/schemas/kicad-remote-symbol-manifest-v1.schema.json
+share/kicad/schemas/pcm.v1.schema.json
+share/kicad/schemas/pcm.v2.schema.json
+share/kicad/internat/ko/kicad.mo
+COPYRIGHT.txt
