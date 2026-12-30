@@ -51,7 +51,7 @@ SRHDiode가 설치하면 share/kicad의 symbols, footprints, template이 더 생
 
 지우려면 이 폴더를 통째로 지우면 됩니다.
 
-들어 있는 파일 111개:
+들어 있는 파일 113개:
 bin/TKBO.dll
 bin/TKBRep.dll
 bin/TKBool.dll
@@ -132,6 +132,8 @@ bin/wxmsw332u_stc_vc_x64_custom.dll
 bin/wxmsw332u_webview_vc_x64_custom.dll
 bin/zlib1.dll
 bin/zstd.dll
+bin/plugins/3d/s3d_plugin_oce.dll
+bin/plugins/3d/s3d_plugin_vrml.dll
 etc/fonts/conf.d/10-hinting-slight.conf
 etc/fonts/conf.d/10-scale-bitmap-fonts.conf
 etc/fonts/conf.d/10-sub-pixel-none.conf

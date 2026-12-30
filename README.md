@@ -8,11 +8,11 @@ KiCad 10.0.6의 공식 Windows 설치본에서 명령줄 도구 `kicad-cli`가 �
 
 ## 받기
 
-[Releases](https://github.com/SRHSolution/kicad-pack/releases)에 있습니다.
+[Releases](https://github.com/SRHSolution/kicad-pack/releases)에 있습니다. `kicad-cli-10.0.6-2`를 받으세요. 앞의 `kicad-cli-10.0.6`은 이미 받은 곳을 위해 그대로 둡니다. 그 묶음에는 3D 모델을 읽는 플러그인이 없어, 보드의 3D 그림(`kicad-cli pcb render`)에 부품이 나오지 않습니다.
 
 | 파일 | 무엇 |
 |---|---|
-| `kicad-cli-10.0.6-win32-x64.zip.br` | 명령줄 도구. ZIP을 brotli로 누른 것이다 |
+| `kicad-cli-10.0.6-2-win32-x64.zip.br` | 명령줄 도구. ZIP을 brotli로 누른 것이다 |
 | `kicad-10.0.6-source.tar.gz` | KiCad 10.0.6의 소스 |
 | `occt-`, `wxwidgets-`, `cairo-`, `libgit2-…-source.tar.gz` | 함께 든 GPL, LGPL 라이브러리의 소스 |
 | `SHA256SUMS.txt` | 위 파일들의 체크섬 |
