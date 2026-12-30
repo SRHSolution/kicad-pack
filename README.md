@@ -19,7 +19,15 @@ KiCad 10.0.6의 공식 Windows 설치본에서 명령줄 도구 `kicad-cli`가 �
 
 심볼, 풋프린트, 3D 모델은 들어 있지 않습니다.
 
+### 3D 부품 모양
+
+`kicad-shapes-10.0.6-3` 릴리스는 명령줄 도구와 다른 묶음이고 라이선스도 다릅니다. KiCad의 공식 3D 모델 7,251개를 화면에 그릴 삼각형 그물로 바꾼 것입니다(44.9 MB). STEP으로 되돌릴 수 없으므로 제조에 쓸 STEP에는 [원본](https://gitlab.com/kicad/libraries/kicad-packages3D/-/tree/10.0.6)을 쓰세요.
+
+*Triangle meshes for display, converted from the official KiCad 10.0.6 3D models. CC-BY-SA 4.0 with the KiCad library exception.*
+
 ## 라이선스
+
+아래는 명령줄 도구의 것입니다. 3D 부품 모양은 CC-BY-SA 4.0과 KiCad 라이브러리의 설계 예외를 따르고, 그 글은 [LICENSE-3d-shapes.md](LICENSE-3d-shapes.md)와 묶음의 `LICENSE.md`에 있습니다.
 
 - KiCad는 GPL-3.0-or-later입니다([LICENSE](LICENSE)). KiCad에 든 다른 코드의 라이선스는 [COPYRIGHT.txt](COPYRIGHT.txt)에 있습니다
 - 함께 든 라이브러리의 이름, 판, 라이선스, 소스의 주소와 들어 있는 파일의 목록은 [CONTENTS.txt](CONTENTS.txt)에 있습니다. 묶음 안의 `README.txt`와 같습니다
